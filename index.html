@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09090b">
+<meta name="description" content="MyDay — your personal reminder space.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>MyDay</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div><div class="eyebrow">YOUR PERSONAL SPACE</div><h1>MyDay<span>.</span></h1></div>
+    <button class="icon-btn" id="notifyBtn" aria-label="Enable notifications" title="Enable notifications">♧</button>
+  </header>
+  <section class="welcome">
+    <div class="eyebrow" id="todayLabel">YOUR DAY</div>
+    <h2>Stay on track.</h2>
+    <p>A little progress adds up.</p>
+  </section>
+  <section class="stats">
+    <div class="stat"><span>TO DO</span><strong id="todoCount">0</strong><small>Remaining</small></div>
+    <div class="stat"><span>DONE</span><strong id="doneCount">0</strong><small>Completed</small></div>
+  </section>
+  <nav class="tabs">
+    <button class="tab active" data-tab="today">Today</button>
+    <button class="tab" data-tab="upcoming">Upcoming</button>
+    <button class="tab" data-tab="categories">Categories</button>
+  </nav>
+  <main id="main"></main>
+  <button class="add-btn" id="addBtn"><b>＋</b> Add a reminder</button>
+  <p class="foot">MYDAY · YOUR DAY, YOUR WAY</p>
+</div>
+
+<div class="modal-backdrop hidden" id="modalBackdrop">
+  <form class="modal" id="reminderForm">
+    <div class="modal-head"><div><div class="eyebrow">MAKE IT HAPPEN</div><h2>New reminder</h2></div><button type="button" class="close" id="closeModal">×</button></div>
+    <label>What do you need to remember?<input id="taskTitle" maxlength="100" required placeholder="e.g. Finish my assignment"></label>
+    <div class="two">
+      <label>Category<select id="taskCategory"><option>Personal</option><option>School</option><option>Work</option><option>Health</option></select></label>
+      <label>Repeat<select id="taskRepeat"><option value="none">Doesn't repeat</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></label>
+    </div>
+    <div class="two">
+      <label>Date<input id="taskDate" type="date" required></label>
+      <label>Time<input id="taskTime" type="time" required></label>
+    </div>
+    <label>Note <span class="muted">(optional)</span><textarea id="taskNote" rows="2" placeholder="Add a little detail..."></textarea></label>
+    <button class="save-btn" type="submit">Save reminder</button>
+  </form>
+</div>
+<script src="app.js"></script>
+</body></html>
